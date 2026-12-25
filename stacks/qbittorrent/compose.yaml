@@ -1,0 +1,94 @@
+# qBittorrent and slskd live inside gluetun's network namespace (kill switch).
+# Supply your own VPN provider settings in .env (WireGuard or OpenVPN).
+# Optional slskd WebUI login goes in slskd.env so slskd never sees VPN keys.
+services:
+  gluetun:
+    image: qmcgaw/gluetun:v3.41.3
+    container_name: gluetun
+    mem_limit: 256m
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    env_file: .env
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - FIREWALL_INPUT_PORTS=8090,8888,5030
+      - HTTPPROXY=on
+      - UPDATER_PERIOD=0
+    ports:
+      - "8090:8090"
+      - "5030:5030"
+    volumes:
+      - ./gluetun:/gluetun
+    networks:
+      homelab:
+        aliases:
+          - qbittorrent
+          - slskd
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls487
+    container_name: qbittorrent
+    mem_limit: 1536m
+    restart: unless-stopped
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - UMASK=002
+      - TZ=${TZ:-Etc/UTC}
+      - WEBUI_PORT=8090
+      - TORRENTING_PORT=6881
+    volumes:
+      - ./config:/config
+      # Single /data mount across qBittorrent and *arr apps enables instant hardlinks.
+      - ${DATA_DIR:-/srv/data}:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  slskd:
+    image: slskd/slskd:0.26.2
+    container_name: slskd
+    user: "${PUID:-1000}:${PGID:-1000}"
+    mem_limit: 512m
+    restart: unless-stopped
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    env_file: slskd.env
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - SLSKD_HTTP_PORT=5030
+      - SLSKD_NO_HTTPS=true
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_SLSK_LISTEN_PORT=50300
+      - SLSKD_DOWNLOADS_DIR=/data/media/music/Soulseek
+      - SLSKD_INCOMPLETE_DIR=/data/torrents/slskd-incomplete
+    volumes:
+      - ./slskd:/app
+      - ${DATA_DIR:-/srv/data}:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

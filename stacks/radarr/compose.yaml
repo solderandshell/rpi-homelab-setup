@@ -1,0 +1,27 @@
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:6.4.4.10685-ls326
+    container_name: radarr
+    mem_limit: 1g
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - UMASK=002
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "7878:7878"
+    volumes:
+      - ./config:/config
+      - ${DATA_DIR:-/srv/data}:/data
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

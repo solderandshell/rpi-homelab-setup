@@ -1,0 +1,41 @@
+# Note: this image reads PORT, not FLASK_PORT. No built-in login, so keep
+# it on your LAN or VPN only.
+services:
+  audiobookbay:
+    image: ghcr.io/jamesry96/audiobookbay-automated:latest@sha256:be58c8a0c2ef4ec4c1a1cc6714791b5b72c8bf62a24774ee8c784257c87a2678
+    container_name: audiobookbay
+    mem_limit: 192m
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - DOWNLOAD_CLIENT=qbittorrent
+      - DL_HOST=qbittorrent
+      - DL_PORT=8090
+      - DL_CATEGORY=audiobookbay
+      - SAVE_PATH_BASE=/data/torrents/books
+      - ABB_HOSTNAME=${ABB_HOSTNAME:-audiobookbay.lu}
+      - PAGE_LIMIT=5
+      - PORT=5078
+      - NAV_LINK_NAME=Audiobookshelf
+      - NAV_LINK_URL=${HOST_URL:-http://localhost}:13378
+    env_file:
+      - .env
+    ports:
+      - "5078:5078"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5078/status', timeout=5).status == 200 else 1)"]
+      interval: 2m
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

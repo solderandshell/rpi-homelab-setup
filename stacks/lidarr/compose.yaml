@@ -1,0 +1,27 @@
+services:
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:3.1.6.5079-ls48
+    container_name: lidarr
+    mem_limit: 1g
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - UMASK=002
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "8686:8686"
+    volumes:
+      - ./config:/config
+      - ${DATA_DIR:-/srv/data}:/data
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

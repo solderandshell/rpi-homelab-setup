@@ -1,0 +1,58 @@
+# Media history tracker (movies, TV, games).
+# First visit creates your account; then set REGISTRATION=False in .env.
+services:
+  yamtrack:
+    image: ghcr.io/fuzzygrim/yamtrack:0.26.3
+    container_name: yamtrack
+    mem_limit: 768m
+    restart: unless-stopped
+    depends_on:
+      - yamtrack-redis
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - REDIS_URL=redis://yamtrack-redis:6379
+      - CSRF=${YAMTRACK_CSRF:-http://localhost:8000}
+      - TMDB_LANG=en-US
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./db:/yamtrack/db
+    healthcheck:
+      test: ["CMD-SHELL", "wget -Y off --no-verbose --tries=1 --spider http://127.0.0.1:8000/health/ || exit 1"]
+      interval: 45s
+      timeout: 15s
+      start_period: 90s
+      retries: 5
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  yamtrack-redis:
+    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+    container_name: yamtrack-redis
+    mem_limit: 128m
+    restart: unless-stopped
+    volumes:
+      - yamtrack_redis:/data
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  yamtrack_redis:
+
+networks:
+  homelab:
+    external: true

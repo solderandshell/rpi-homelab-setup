@@ -1,0 +1,20 @@
+http:
+  port: 80
+  baseURL: "/"
+
+server:
+  logging:
+    - levels: "info|error|warning"
+      apiFilter: "disabled"
+  sources:
+    # Only the data folder, never the whole system.
+    - path: "/data"
+
+auth:
+  methods:
+    password:
+      enabled: true
+      minLength: 10
+      signup: false
+    passkey:
+      enabled: false

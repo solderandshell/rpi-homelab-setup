@@ -1,0 +1,28 @@
+services:
+  filebrowser:
+    image: gtstef/filebrowser:2.0.2-stable
+    container_name: filebrowser
+    mem_limit: 512m
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "8085:80"
+    volumes:
+      - ${DATA_DIR:-/srv/data}:/data
+      - ./config.yaml:/home/filebrowser/config.yaml:ro
+      - ./data:/home/filebrowser/data
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - FILEBROWSER_CONFIG=/home/filebrowser/config.yaml
+      - FILEBROWSER_ADMIN_PASSWORD=${FILEBROWSER_ADMIN_PASSWORD:?Set FILEBROWSER_ADMIN_PASSWORD in .env}
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

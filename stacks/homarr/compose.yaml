@@ -1,0 +1,61 @@
+# Homarr uses docker-socket-proxy on an internal-only network instead of
+# mounting the raw Docker socket directly. The proxy lets Homarr list, start, stop and
+# restart containers, and nothing else. Remove the ALLOW_* lines for a view-only board.
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:v2.12.0
+    container_name: homarr
+    restart: unless-stopped
+    mem_limit: 640m
+    ports:
+      - "7575:7575"
+    volumes:
+      - ./appdata:/appdata
+    environment:
+      - "SECRET_ENCRYPTION_KEY=${SECRET_ENCRYPTION_KEY:?Set SECRET_ENCRYPTION_KEY in .env (openssl rand -hex 32)}"
+      - TZ=${TZ:-Etc/UTC}
+      - DOCKER_HOSTNAMES=socket-proxy
+      - DOCKER_PORTS=2375
+    depends_on:
+      - socket-proxy
+    networks:
+      - homelab
+      - internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    container_name: homarr-socket-proxy
+    mem_limit: 128m
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Stock rules deny every POST before ALLOW_START/STOP/RESTARTS are read, so the board's
+      # start and stop buttons fail. This copy checks those three first.
+      - ./haproxy.cfg.template:/usr/local/etc/haproxy/haproxy.cfg.template:ro
+    environment:
+      - CONTAINERS=1
+      - INFO=1
+      - POST=0
+      - ALLOW_START=1
+      - ALLOW_STOP=1
+      - ALLOW_RESTARTS=1
+    networks:
+      - internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true
+  internal:
+    internal: true

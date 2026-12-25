@@ -1,0 +1,30 @@
+services:
+  firefox:
+    image: lscr.io/linuxserver/firefox:1160.0build1-1xtradeb1.2404.1-ls136
+    container_name: firefox
+    mem_limit: 1536m
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    volumes:
+      - ./config:/config
+      - ${DATA_DIR:-/srv/data}/downloads:/config/Downloads
+    shm_size: "1gb"
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

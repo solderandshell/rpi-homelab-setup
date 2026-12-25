@@ -1,0 +1,34 @@
+services:
+  ntfy:
+    image: binwiederhier/ntfy:v2.37.2
+    container_name: ntfy
+    mem_limit: 192m
+    restart: unless-stopped
+    command: serve
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - NTFY_LISTEN_HTTP=:80
+      - NTFY_BASE_URL=${HOST_URL:-http://localhost}:8083
+      - NTFY_CACHE_FILE=/var/cache/ntfy/cache.db
+      - NTFY_ATTACHMENT_CACHE_DIR=/var/cache/ntfy/attachments
+      - NTFY_CACHE_DURATION=48h
+      - NTFY_AUTH_FILE=/var/lib/ntfy/user.db
+      - NTFY_AUTH_DEFAULT_ACCESS=read-write
+      - NTFY_ENABLE_LOGIN=true
+    ports:
+      - "8083:80"
+    volumes:
+      - ./cache:/var/cache/ntfy
+      - ./etc:/etc/ntfy
+      - ./lib:/var/lib/ntfy
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

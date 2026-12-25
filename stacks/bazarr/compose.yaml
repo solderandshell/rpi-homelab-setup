@@ -1,0 +1,27 @@
+services:
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:v1.6.2-ls372
+    container_name: bazarr
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - UMASK=002
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "6767:6767"
+    volumes:
+      - ./config:/config
+      - ${DATA_DIR:-/srv/data}:/data
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

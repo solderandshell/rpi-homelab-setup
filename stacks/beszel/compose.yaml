@@ -1,0 +1,47 @@
+# Host port 8084 avoids conflicting with qBittorrent on 8090.
+# First start: bring up `beszel`, create an account, add host.docker.internal:45876,
+# paste the public key into .env as BESZEL_KEY, then bring up `beszel-agent`.
+services:
+  beszel:
+    image: henrygd/beszel:0.21.2
+    container_name: beszel
+    mem_limit: 192m
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+    ports:
+      - "8084:8090"
+    volumes:
+      - ./data:/beszel_data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  beszel-agent:
+    image: henrygd/beszel-agent:0.21.2
+    container_name: beszel-agent
+    mem_limit: 128m
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - LISTEN=45876
+      - KEY=${BESZEL_KEY:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./agent_data:/var/lib/beszel-agent
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

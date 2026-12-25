@@ -1,0 +1,17 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847
+    container_name: homeassistant
+    mem_limit: 1g
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

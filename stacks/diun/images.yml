@@ -1,0 +1,4 @@
+# Extra images to watch (for digest-pinned containers that use :latest).
+# Uncomment or add entries as needed.
+# - name: ghcr.io/jamesry96/audiobookbay-automated:latest
+#   watch_repo: false

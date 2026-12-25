@@ -1,0 +1,23 @@
+services:
+  dozzle:
+    image: amir20/dozzle:v11.4.2
+    container_name: dozzle
+    mem_limit: 192m
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_BIND_IP:-127.0.0.1}:8082:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

@@ -1,0 +1,841 @@
+{
+ "board": {
+  "name": "Homelab",
+  "pageTitle": "Homelab",
+  "primaryColor": "#4dabf7",
+  "secondaryColor": "#9775fa",
+  "opacity": 88,
+  "itemRadius": "xl",
+  "customCss": [
+   "/* Homarr board custom CSS (board.custom_css).",
+   "   Hooks: .board-grid-item-content is every card, .<widgetKind>-wrapper is one kind. */",
+   "",
+   "/* Page backdrop */",
+   "body{background:radial-gradient(1100px 560px at 8% -8%,rgba(77,171,247,.20),transparent 60%),radial-gradient(900px 520px at 100% 0,rgba(151,117,250,.18),transparent 60%),#0e1016!important;background-attachment:fixed!important}",
+   "",
+   "/* Cards: hairline border, soft depth, consistent rounding */",
+   ".board-grid-item-content{",
+   "  border:1px solid rgba(255,255,255,.07)!important;",
+   "  border-radius:14px!important;",
+   "  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px -12px rgba(0,0,0,.55);",
+   "  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;",
+   "}",
+   ".board-grid-item-content:hover{border-color:rgba(255,255,255,.13)!important}",
+   "",
+   "/* App tiles: lift + blue glow on hover, slightly larger titles */",
+   ".app-wrapper{cursor:pointer}",
+   ".app-wrapper:hover{",
+   "  transform:translateY(-2px);",
+   "  border-color:rgba(77,171,247,.55)!important;",
+   "  box-shadow:0 10px 26px -10px rgba(77,171,247,.45),0 1px 0 rgba(255,255,255,.05) inset;",
+   "}",
+   ".app-wrapper img{transition:transform .15s ease}",
+   ".app-wrapper:hover img{transform:scale(1.06)}",
+   "",
+   "/* Headline widgets get a thin accent along the top edge */",
+   ".iframe-wrapper,.dockerContainers-wrapper,.uptimeKuma-wrapper,.beszelSystemGrid-wrapper,.downloads-wrapper{",
+   "  background-image:linear-gradient(90deg,rgba(77,171,247,.55),rgba(151,117,250,.55))!important;",
+   "  background-size:100% 2px!important;background-repeat:no-repeat!important;background-position:top!important;",
+   "}",
+   "",
+   "/* Tables (containers, downloads): calmer header, zebra rows */",
+   ".dockerContainers-wrapper thead th,.downloads-wrapper thead th{",
+   "  font-size:11px!important;text-transform:uppercase;letter-spacing:.05em;color:#8b929b!important;",
+   "}",
+   ".dockerContainers-wrapper tbody tr:nth-child(even),.downloads-wrapper tbody tr:nth-child(even){background:rgba(255,255,255,.018)}",
+   ".dockerContainers-wrapper tbody tr:hover,.downloads-wrapper tbody tr:hover{background:rgba(77,171,247,.07)!important}",
+   "",
+   "/* Pi-hole: tone the stock solid colour blocks down to tinted glass */",
+   ".dnsHoleSummary-wrapper [style*=\"background-color\"]{",
+   "  background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.18))!important;",
+   "  border:1px solid rgba(255,255,255,.08);",
+   "}",
+   ""
+  ]
+ },
+ "layouts": [
+  {
+   "key": "mobile",
+   "name": "Mobile",
+   "columns": 3,
+   "breakpoint": 0,
+   "role": "mobile"
+  },
+  {
+   "key": "base",
+   "name": "Base",
+   "columns": 10,
+   "breakpoint": 768,
+   "role": "base"
+  }
+ ],
+ "sections": [
+  {
+   "key": "root",
+   "kind": "empty",
+   "options": {}
+  },
+  {
+   "key": "media",
+   "kind": "container",
+   "options": {
+    "title": "Media",
+    "customCssClasses": [],
+    "borderColor": "",
+    "showLabel": true,
+    "collapsible": true,
+    "showOpenAll": true,
+    "scrollable": false
+   },
+   "at": {
+    "mobile": [0, 5, 3, 8],
+    "base": [0, 5, 10, 3]
+   }
+  },
+  {
+   "key": "automation",
+   "kind": "container",
+   "options": {
+    "title": "Automation",
+    "customCssClasses": [],
+    "borderColor": "",
+    "showLabel": true,
+    "collapsible": true,
+    "showOpenAll": true,
+    "scrollable": false
+   },
+   "at": {
+    "mobile": [0, 13, 3, 5],
+    "base": [0, 8, 10, 2]
+   }
+  },
+  {
+   "key": "operations",
+   "kind": "container",
+   "options": {
+    "title": "Operations",
+    "customCssClasses": [],
+    "borderColor": "",
+    "showLabel": true,
+    "collapsible": true,
+    "showOpenAll": true,
+    "scrollable": false
+   },
+   "at": {
+    "mobile": [0, 18, 3, 4],
+    "base": [0, 10, 10, 1]
+   }
+  },
+  {
+   "key": "tools",
+   "kind": "container",
+   "options": {
+    "title": "Tools",
+    "customCssClasses": [],
+    "borderColor": "",
+    "showLabel": true,
+    "collapsible": true,
+    "showOpenAll": true,
+    "scrollable": false
+   },
+   "at": {
+    "mobile": [0, 22, 3, 3],
+    "base": [0, 11, 10, 1]
+   }
+  }
+ ],
+ "integrations": [
+  {
+   "kind": "sonarr",
+   "name": "Sonarr",
+   "stack": "sonarr",
+   "url": "http://sonarr:8989",
+   "externalUrl": "{HOST_URL}:8989",
+   "secrets": {
+    "apiKey": "SONARR_API_KEY"
+   }
+  },
+  {
+   "kind": "radarr",
+   "name": "Radarr",
+   "stack": "radarr",
+   "url": "http://radarr:7878",
+   "externalUrl": "{HOST_URL}:7878",
+   "secrets": {
+    "apiKey": "RADARR_API_KEY"
+   }
+  },
+  {
+   "kind": "lidarr",
+   "name": "Lidarr",
+   "stack": "lidarr",
+   "url": "http://lidarr:8686",
+   "externalUrl": "{HOST_URL}:8686",
+   "secrets": {
+    "apiKey": "LIDARR_API_KEY"
+   }
+  },
+  {
+   "kind": "prowlarr",
+   "name": "Prowlarr",
+   "stack": "prowlarr",
+   "url": "http://prowlarr:9696",
+   "externalUrl": "{HOST_URL}:9696",
+   "secrets": {
+    "apiKey": "PROWLARR_API_KEY"
+   }
+  },
+  {
+   "kind": "piHole",
+   "name": "Pi-hole",
+   "stack": "pihole",
+   "url": "{HOST_URL}:8081",
+   "externalUrl": "{HOST_URL}:8081",
+   "secrets": {
+    "apiKey": "PIHOLE_PASSWORD"
+   }
+  },
+  {
+   "kind": "qBittorrent",
+   "name": "qBittorrent",
+   "stack": "qbittorrent",
+   "url": "http://qbittorrent:8090",
+   "externalUrl": "{HOST_URL}:8090",
+   "secrets": {
+    "username": "QBITTORRENT_USERNAME",
+    "password": "QBITTORRENT_PASSWORD"
+   }
+  },
+  {
+   "kind": "jellyfin",
+   "name": "Jellyfin",
+   "stack": "jellyfin",
+   "url": "http://jellyfin:8096",
+   "externalUrl": "{HOST_URL}:8096",
+   "secrets": {
+    "username": "JELLYFIN_USERNAME",
+    "password": "JELLYFIN_PASSWORD"
+   }
+  },
+  {
+   "kind": "jellyseerr",
+   "name": "Jellyseerr",
+   "stack": "jellyseerr",
+   "url": "http://jellyseerr:5055",
+   "externalUrl": "{HOST_URL}:5055",
+   "secrets": {
+    "apiKey": "JELLYSEERR_API_KEY"
+   }
+  },
+  {
+   "kind": "beszel",
+   "name": "Beszel",
+   "stack": "beszel",
+   "url": "http://beszel:8090",
+   "externalUrl": "{HOST_URL}:8084",
+   "secrets": {
+    "username": "BESZEL_USERNAME",
+    "password": "BESZEL_PASSWORD"
+   }
+  },
+  {
+   "kind": "uptimeKuma",
+   "name": "Uptime Kuma",
+   "stack": "uptime-kuma",
+   "url": "http://uptime-kuma:3001",
+   "externalUrl": "{HOST_URL}:3002",
+   "secrets": {
+    "apiKey": "UPTIME_KUMA_API_KEY"
+   }
+  }
+ ],
+ "apps": [
+  {
+   "name": "Jellyfin",
+   "description": "Films & TV",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png",
+   "href": "{HOST_URL}:8096",
+   "stack": "jellyfin",
+   "ping": true,
+   "section": "media",
+   "at": {
+    "mobile": [0, 0, 1, 1],
+    "base": [0, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Jellyseerr",
+   "description": "Request films & shows",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyseerr.png",
+   "href": "{HOST_URL}:5055",
+   "stack": "jellyseerr",
+   "ping": true,
+   "section": "media",
+   "at": {
+    "mobile": [1, 0, 1, 1],
+    "base": [1, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Yamtrack",
+   "description": "Watched + played history",
+   "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/yamtrack.png",
+   "href": "{HOST_URL}:8000",
+   "stack": "yamtrack",
+   "ping": false,
+   "section": "media",
+   "at": {
+    "mobile": [2, 0, 1, 1],
+    "base": [2, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Navidrome",
+   "description": "Music",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/navidrome.png",
+   "href": "{HOST_URL}:4533",
+   "stack": "navidrome",
+   "ping": true,
+   "section": "media",
+   "at": {
+    "mobile": [0, 2, 1, 1],
+    "base": [3, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Audiobooks",
+   "description": "Audiobookshelf: listen to audiobooks",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/audiobookshelf.png",
+   "href": "{HOST_URL}:13378",
+   "stack": "audiobookshelf",
+   "ping": true,
+   "section": "media",
+   "at": {
+    "mobile": [0, 1, 1, 1],
+    "base": [4, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Book Reqs",
+   "description": "AudiobookRequest: request audiobooks",
+   "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/audiobookrequest-dark.png",
+   "href": "{HOST_URL}:8001",
+   "stack": "audiobookrequest",
+   "ping": true,
+   "section": "media",
+   "at": {
+    "mobile": [1, 1, 1, 1],
+    "base": [5, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Find Books",
+   "description": "Search and grab audiobooks",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/booksonic.png",
+   "href": "{HOST_URL}:5078",
+   "stack": "audiobookbay",
+   "ping": true,
+   "section": "media",
+   "at": {
+    "mobile": [2, 1, 1, 1],
+    "base": [6, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Sonarr",
+   "description": "TV",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png",
+   "href": "{HOST_URL}:8989",
+   "stack": "sonarr",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [0, 0, 1, 1],
+    "base": [0, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Radarr",
+   "description": "Films",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png",
+   "href": "{HOST_URL}:7878",
+   "stack": "radarr",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [1, 0, 1, 1],
+    "base": [1, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Lidarr",
+   "description": "Music",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/lidarr.png",
+   "href": "{HOST_URL}:8686",
+   "stack": "lidarr",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [2, 0, 1, 1],
+    "base": [2, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Prowlarr",
+   "description": "Indexers",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png",
+   "href": "{HOST_URL}:9696",
+   "stack": "prowlarr",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [0, 1, 1, 1],
+    "base": [3, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Bazarr",
+   "description": "Subtitles",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bazarr.png",
+   "href": "{HOST_URL}:6767",
+   "stack": "bazarr",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [1, 1, 1, 1],
+    "base": [0, 1, 1, 1]
+   }
+  },
+  {
+   "name": "qBittorrent",
+   "description": "Downloads",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/qbittorrent.png",
+   "href": "{HOST_URL}:8090",
+   "stack": "qbittorrent",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [2, 1, 1, 1],
+    "base": [1, 1, 1, 1]
+   }
+  },
+  {
+   "name": "Cleanuparr",
+   "description": "Stalled-download cleanup",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cleanuparr.png",
+   "href": "{HOST_URL}:11011",
+   "stack": "cleanuparr",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [0, 2, 1, 1],
+    "base": [2, 1, 1, 1]
+   }
+  },
+  {
+   "name": "Soulseek",
+   "description": "slskd: single songs",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/slskd.png",
+   "href": "{HOST_URL}:5030",
+   "stack": "qbittorrent",
+   "ping": true,
+   "section": "automation",
+   "at": {
+    "mobile": [1, 2, 1, 1],
+    "base": [3, 1, 1, 1]
+   }
+  },
+  {
+   "name": "Pi-hole",
+   "description": "DNS + ad blocking",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/pi-hole.png",
+   "href": "{HOST_URL}:8081/admin",
+   "stack": "pihole",
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [0, 0, 1, 1],
+    "base": [0, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Uptime Kuma",
+   "description": "Service monitors",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/uptime-kuma.png",
+   "href": "{HOST_URL}:3002",
+   "stack": "uptime-kuma",
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [1, 0, 1, 1],
+    "base": [1, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Beszel",
+   "description": "Pi + container metrics",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/beszel.png",
+   "href": "{HOST_URL}:8084",
+   "stack": "beszel",
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [2, 0, 1, 1],
+    "base": [2, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Disks",
+   "description": "Disk health: SMART detail in Scrutiny",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrutiny.png",
+   "href": "{HOST_URL}:8086",
+   "stack": "scrutiny",
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [0, 1, 1, 1],
+    "base": [3, 0, 1, 1]
+   }
+  },
+  {
+   "name": "ntfy",
+   "description": "Alerts & notifications",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/ntfy.png",
+   "href": "{HOST_URL}:8083",
+   "stack": "ntfy",
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [1, 1, 1, 1],
+    "base": [4, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Dozzle",
+   "description": "Container logs",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dozzle.png",
+   "href": "{ADMIN_URL}:8082",
+   "stack": "dozzle",
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [2, 1, 1, 1],
+    "base": [5, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Dockge",
+   "description": "Compose stacks",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dockge.png",
+   "href": "{ADMIN_URL}:5001",
+   "stack": "dockge",
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [0, 2, 1, 1],
+    "base": [6, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Router",
+   "description": "Router admin page",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/router.png",
+   "href": "http://{GATEWAY}",
+   "stack": null,
+   "ping": true,
+   "section": "operations",
+   "at": {
+    "mobile": [1, 2, 1, 1],
+    "base": [7, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Tailscale",
+   "description": "Tailnet admin console",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png",
+   "href": "https://login.tailscale.com/admin/machines",
+   "stack": null,
+   "ping": false,
+   "section": "operations",
+   "at": {
+    "mobile": [2, 2, 1, 1],
+    "base": [8, 0, 1, 1]
+   }
+  },
+  {
+   "name": "File Browser",
+   "description": "Files in the data folder",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/filebrowser-quantum.png",
+   "href": "{HOST_URL}:8085",
+   "stack": "filebrowser",
+   "ping": true,
+   "section": "tools",
+   "at": {
+    "mobile": [0, 0, 1, 1],
+    "base": [0, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Syncthing",
+   "description": "File sync",
+   "icon": "https://cdn.simpleicons.org/syncthing",
+   "href": "{HOST_URL}:8384",
+   "stack": "syncthing",
+   "ping": false,
+   "section": "tools",
+   "at": {
+    "base": [1, 0, 1, 1],
+    "mobile": [1, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Homarr",
+   "description": "Dashboard settings",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/homarr-wordmark-light.png",
+   "href": "{HOST_URL}:7575",
+   "stack": "homarr",
+   "ping": false,
+   "section": "tools",
+   "at": {
+    "mobile": [2, 0, 1, 1],
+    "base": [2, 0, 1, 1]
+   }
+  },
+  {
+   "name": "Firefox",
+   "description": "Remote browser on the Pi",
+   "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/firefox.png",
+   "href": "{HOST_URL_HTTPS}:3001",
+   "stack": "firefox",
+   "ping": false,
+   "section": "tools",
+   "at": {
+    "mobile": [0, 1, 1, 1],
+    "base": [3, 0, 1, 1]
+   }
+  }
+ ],
+ "widgets": [
+  {
+   "kind": "iframe",
+   "options": {
+    "embedUrl": "{HOST_URL}:8099/",
+    "allowScrolling": false,
+    "allowFullScreen": false
+   },
+   "section": "root",
+   "at": {
+    "mobile": [0, 0, 3, 3],
+    "base": [0, 0, 3, 3]
+   }
+  },
+  {
+   "kind": "dockerContainers",
+   "options": {
+    "endpointIds": [],
+    "columns": [
+     "name",
+     "state",
+     "cpuUsage",
+     "memoryUsage",
+     "actions"
+    ],
+    "enableRowSorting": true,
+    "defaultSort": "cpuUsage",
+    "descendingDefaultSort": true,
+    "containerFilter": [],
+    "filterIsWhitelist": false,
+    "filterCaseSensitive": true,
+    "filterAllowWildcards": false
+   },
+   "section": "root",
+   "at": {
+    "mobile": [0, 29, 3, 4],
+    "base": [3, 0, 5, 3]
+   }
+  },
+  {
+   "kind": "uptimeKuma",
+   "options": {
+    "statusPageSlug": "homelab",
+    "showSummary": true,
+    "showIncidents": true,
+    "showOnlyProblems": true
+   },
+   "section": "root",
+   "at": {
+    "mobile": [0, 3, 3, 2],
+    "base": [8, 0, 2, 3]
+   },
+   "stack": "uptime-kuma",
+   "integrations": [
+    "uptimeKuma"
+   ]
+  },
+  {
+   "kind": "downloads",
+   "options": {
+    "columns": [
+     "name",
+     "progress",
+     "downSpeed",
+     "state"
+    ],
+    "defaultSort": "progress",
+    "descendingDefaultSort": false,
+    "showCompletedTorrent": true,
+    "showCompletedUsenet": true,
+    "showCompletedHttp": true,
+    "limitPerIntegration": 15
+   },
+   "section": "root",
+   "at": {
+    "mobile": [0, 25, 3, 2],
+    "base": [0, 3, 7, 2]
+   },
+   "stack": "qbittorrent",
+   "integrations": [
+    "qBittorrent"
+   ]
+  },
+  {
+   "kind": "iframe",
+   "options": {
+    "embedUrl": "{HOST_URL}:8099/alerts.html",
+    "allowScrolling": true,
+    "allowFullScreen": false
+   },
+   "section": "root",
+   "at": {
+    "mobile": [0, 27, 3, 2],
+    "base": [7, 3, 3, 2]
+   }
+  },
+  {
+   "kind": "beszelSystemStats",
+   "options": {
+    "timePeriod": "1m",
+    "showCpu": true,
+    "showMemory": true,
+    "showDisk": true,
+    "showDiskIO": true,
+    "showNetwork": true,
+    "showGpuUsage": false,
+    "showGpuMemory": false,
+    "showGpuPower": false,
+    "showDockerCpu": true,
+    "showDockerMemory": true,
+    "showDockerNetwork": false
+   },
+   "section": "root",
+   "at": {
+    "mobile": [0, 35, 3, 3],
+    "base": [0, 12, 7, 3]
+   },
+   "stack": "beszel",
+   "integrations": [
+    "beszel"
+   ]
+  },
+  {
+   "kind": "dnsHoleSummary",
+   "options": {
+    "usePiHoleColors": true,
+    "layout": "column"
+   },
+   "section": "root",
+   "at": {
+    "mobile": [0, 38, 3, 2],
+    "base": [7, 12, 3, 3]
+   },
+   "stack": "pihole",
+   "integrations": [
+    "piHole"
+   ]
+  },
+  {
+   "kind": "calendar",
+   "options": {},
+   "section": "root",
+   "at": {
+    "mobile": [0, 40, 3, 3],
+    "base": [0, 15, 4, 3]
+   },
+   "integrations": [
+    "lidarr",
+    "radarr",
+    "sonarr"
+   ]
+  },
+  {
+   "kind": "mediaServer",
+   "options": {},
+   "section": "root",
+   "at": {
+    "mobile": [0, 43, 3, 2],
+    "base": [4, 15, 3, 3]
+   },
+   "stack": "jellyfin",
+   "integrations": [
+    "jellyfin"
+   ]
+  },
+  {
+   "kind": "beszelSystemGrid",
+   "options": {},
+   "section": "root",
+   "at": {
+    "mobile": [0, 33, 3, 2],
+    "base": [7, 15, 3, 3]
+   },
+   "stack": "beszel",
+   "integrations": [
+    "beszel"
+   ]
+  },
+  {
+   "kind": "mediaRequests-requestList",
+   "options": {},
+   "section": "media",
+   "at": {
+    "mobile": [0, 3, 3, 2],
+    "base": [0, 1, 5, 2]
+   },
+   "stack": "jellyseerr",
+   "integrations": [
+    "jellyseerr"
+   ]
+  },
+  {
+   "kind": "mediaReleases",
+   "options": {
+    "layout": "poster",
+    "showDescriptionTooltip": true,
+    "showType": true,
+    "showSource": false
+   },
+   "section": "media",
+   "at": {
+    "mobile": [0, 5, 3, 3],
+    "base": [5, 1, 5, 2]
+   },
+   "stack": "jellyfin",
+   "integrations": [
+    "jellyfin"
+   ]
+  },
+  {
+   "kind": "indexerManager",
+   "options": {},
+   "section": "automation",
+   "at": {
+    "mobile": [0, 3, 3, 2],
+    "base": [4, 0, 6, 2]
+   },
+   "stack": "prowlarr",
+   "integrations": [
+    "prowlarr"
+   ]
+  }
+ ]
+}

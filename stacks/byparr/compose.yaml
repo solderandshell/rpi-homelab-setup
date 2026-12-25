@@ -1,0 +1,20 @@
+services:
+  byparr:
+    image: ghcr.io/thephaseless/byparr@sha256:c66fa161187b8fa527bfad7eefa2647ea1c553f77df68cbffd6fe83366d1787b
+    container_name: byparr
+    mem_limit: 1280m
+    shm_size: 512m
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

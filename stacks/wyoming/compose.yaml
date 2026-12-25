@@ -1,0 +1,41 @@
+# Local speech-to-text (Whisper) and text-to-speech (Piper), localhost only.
+services:
+  wyoming-whisper:
+    image: rhasspy/wyoming-whisper@sha256:ac3fdbdb4d6d7c5899634a63cfe4bac78634d27c7a1b061b2bb5d8f1054853b5
+    container_name: wyoming-whisper
+    mem_limit: 512m
+    restart: unless-stopped
+    command: ["--model", "base-int8", "--language", "en", "--beam-size", "1"]
+    ports:
+      - "127.0.0.1:10300:10300"
+    volumes:
+      - ./whisper:/data
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  wyoming-piper:
+    image: rhasspy/wyoming-piper@sha256:333622ab9e4bcd00c80a37219b90a1a9d6aa3fd1ad34e0a6e3bddd36ee999efd
+    container_name: wyoming-piper
+    mem_limit: 256m
+    restart: unless-stopped
+    command: ["--voice", "en_US-lessac-medium"]
+    ports:
+      - "127.0.0.1:10200:10200"
+    volumes:
+      - ./piper:/data
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

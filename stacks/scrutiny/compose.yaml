@@ -1,0 +1,36 @@
+# SMART health dashboard. Sees all SCSI/USB block devices via /hostdev without
+# hardcoding /dev/sda or /dev/sdb (device names can swap across reboots).
+services:
+  scrutiny:
+    image: ghcr.io/analogj/scrutiny:v0.10.0-omnibus
+    container_name: scrutiny
+    restart: unless-stopped
+    mem_limit: 384m
+    cap_add:
+      - SYS_RAWIO
+    cap_drop:
+      - MKNOD
+    device_cgroup_rules:
+      - 'b 8:* r'
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - COLLECTOR_CRON_SCHEDULE=0 */6 * * *
+    ports:
+      - "8086:8080"
+    volumes:
+      - /run/udev:/run/udev:ro
+      - /dev:/hostdev:ro
+      - ./config:/opt/scrutiny/config
+      - ./influxdb:/opt/scrutiny/influxdb
+      - ./collector.yaml:/opt/scrutiny/config/collector.yaml:ro
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

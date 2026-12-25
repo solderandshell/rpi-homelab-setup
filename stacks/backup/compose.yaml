@@ -1,0 +1,36 @@
+# Nightly archive of STACKS_DIR + DBSNAP_DIR to BACKUP_DIR (separate drive!).
+# Excludes SQLite sidecar files (-shm/-wal/-journal), Pi-hole gravity_old.db,
+# browser caches, and rotating app logs so backups don't fail mid-write.
+# Restore SQLite databases from db-snapshots/, never stacks/.
+services:
+  backup:
+    image: offen/docker-volume-backup:v2.50.1
+    container_name: docker-volume-backup
+    mem_limit: 768m
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - BACKUP_CRON_EXPRESSION=30 3 * * *
+      - BACKUP_FILENAME=homelab-%Y-%m-%dT%H-%M-%S.tar.gz
+      - BACKUP_PRUNING_PREFIX=homelab-
+      - BACKUP_RETENTION_DAYS=14
+      - BACKUP_EXCLUDE_REGEXP=^/backup/stacks/(firefox/config|recyclarr/config/resources|jellyfin/cache)/|(-shm|-wal|-journal)$$|/gravity_old\.db$$|^/backup/stacks/(bazarr/config/log|(sonarr|radarr|lidarr|prowlarr|cleanuparr|jellyseerr|recyclarr)/config/logs|jellyfin/config/log|qbittorrent/(slskd|config/qBittorrent)/logs|audiobookshelf/metadata/logs)/([^/]+/)?[^/]+\.(log|txt)(\.[0-9-]+|\.bak[0-9]*|\.gz)?$$
+      - BACKUP_STOP_DURING_BACKUP_LABEL=docker-volume-backup.stop-during-backup=true
+      - NOTIFICATION_URLS=${BACKUP_NOTIFICATION_URLS:-}
+      - NOTIFICATION_LEVEL=error
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${STACKS_DIR:-/opt/stacks}:/backup/stacks:ro
+      - ${DBSNAP_DIR:-/opt/stacks-dbsnap}:/backup/db-snapshots:ro
+      - ${BACKUP_DIR:-/mnt/backup}:/archive
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

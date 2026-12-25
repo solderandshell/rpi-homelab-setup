@@ -1,0 +1,23 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    mem_limit: 512m
+    restart: unless-stopped
+    ports:
+      - "3002:3001"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

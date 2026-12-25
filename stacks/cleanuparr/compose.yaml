@@ -1,0 +1,26 @@
+services:
+  cleanuparr:
+    image: ghcr.io/cleanuparr/cleanuparr:2.11.0
+    container_name: cleanuparr
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - UMASK=002
+    ports:
+      - "11011:11011"
+    volumes:
+      - ./config:/config
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

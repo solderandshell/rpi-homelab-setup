@@ -1,0 +1,26 @@
+services:
+  audiobookrequest:
+    image: markbeep/audiobookrequest:1
+    container_name: audiobookrequest
+    mem_limit: 384m
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - ABR_APP__PORT=8000
+      - ABR_APP__CONFIG_DIR=/config
+      - ABR_APP__LOG_LEVEL=INFO
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./config:/config
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

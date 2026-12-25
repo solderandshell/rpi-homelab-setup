@@ -1,0 +1,6 @@
+version: 1
+host:
+  id: ""
+devices: []
+# If a USB-to-SATA bridge blocks SMART commands, add usb-storage.quirks=<vid>:<pid>:u
+# to /boot/firmware/cmdline.txt on Raspberry Pi OS and reboot.

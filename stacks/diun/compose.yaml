@@ -1,0 +1,36 @@
+# Notifications only — never auto-updates or restarts containers.
+services:
+  diun:
+    image: crazymax/diun:4.33.1
+    container_name: diun
+    mem_limit: 192m
+    restart: unless-stopped
+    command: serve
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - LOG_LEVEL=info
+      - LOG_JSON=false
+      - DIUN_WATCH_SCHEDULE=0 6 * * *
+      - DIUN_WATCH_JITTER=30s
+      - DIUN_WATCH_WORKERS=5
+      - DIUN_WATCH_FIRSTCHECKNOTIF=false
+      - DIUN_PROVIDERS_DOCKER=true
+      - DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT=true
+      - DIUN_PROVIDERS_FILE_FILENAME=/images.yml
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+      - ./images.yml:/images.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

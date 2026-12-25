@@ -1,0 +1,25 @@
+# Syncs TRaSH Guides 1080p H.264 profiles into Sonarr and Radarr.
+# Fill in your Sonarr/Radarr URLs and API keys in ./config/recyclarr.yml.
+services:
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:8.7.3
+    container_name: recyclarr
+    mem_limit: 384m
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - CRON_SCHEDULE=0 5 * * *
+    volumes:
+      - ./config:/config
+    networks:
+      - homelab
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  homelab:
+    external: true

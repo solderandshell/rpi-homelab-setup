@@ -1,0 +1,25 @@
+# Recursive DNS upstream for Pi-hole on 127.0.0.1:5335 (host network).
+services:
+  unbound:
+    image: crazymax/unbound:1.26.1
+    container_name: unbound
+    mem_limit: 256m
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+    volumes:
+      - ./unbound.conf:/etc/unbound/unbound.conf:ro
+      - ./config:/config
+    # Custom healthcheck targets 5335 instead of the image default 5053.
+    healthcheck:
+      test: ["CMD-SHELL", "drill -p 5335 unbound.net @127.0.0.1 || exit 1"]
+      interval: 60s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
